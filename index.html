@@ -1,0 +1,552 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Generador de retos para el laboratorio de ingeniería de prompts con ChatGPT gratuito." />
+  <title>Generador de retos · IA aplicada</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-mark" aria-hidden="true">
+        <span></span><span></span><span></span><span></span><span></span>
+      </div>
+      <div>
+        <strong>compensar</strong>
+        <small>Laboratorio de IA aplicada</small>
+      </div>
+    </div>
+    <div class="session-badge">Sesión 2 · Ingeniería de prompts</div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div>
+        <p class="eyebrow">EJERCICIO 1</p>
+        <h1>Oportunidad vs. riesgo</h1>
+        <p class="lead">
+          Trabajen tres ejercicios independientes: análisis de un reto asignado,
+          anatomía de un prompt técnico y diseño de una skill reutilizable.
+        </p>
+      </div>
+      <div class="hero-card">
+        <strong>Regla del laboratorio</strong>
+        <p>Usen únicamente datos ficticios, públicos o anonimizados.</p>
+      </div>
+    </section>
+
+    <section class="setup card" id="setup">
+      <h2>1. Identifiquen su equipo</h2>
+      <div class="grid-form">
+        <label>
+          Número de equipo
+          <select id="teamNumber">
+            <option value="">Seleccionar</option>
+            <option value="1">Equipo 1</option>
+            <option value="2">Equipo 2</option>
+            <option value="3">Equipo 3</option>
+            <option value="4">Equipo 4</option>
+            <option value="5">Equipo 5</option>
+            <option value="6">Equipo 6</option>
+            <option value="7">Equipo 7</option>
+            <option value="8">Equipo 8</option>
+            <option value="9">Equipo 9</option>
+            <option value="10">Equipo 10</option>
+          </select>
+        </label>
+
+        <label>
+          Código de sesión
+          <input id="sessionCode" value="COMPENSAR-IA-02" maxlength="30" />
+        </label>
+
+        <label>
+          Sector (opcional)
+          <select id="sectorFilter">
+            <option value="all">Todos los sectores</option>
+            <option value="tecnologia">Tecnología</option>
+            <option value="salud">Salud</option>
+            <option value="economia">Economía y finanzas</option>
+            <option value="alimentos">Industria de alimentos</option>
+            <option value="manufactura">Manufactura</option>
+            <option value="logistica">Logística</option>
+            <option value="educacion">Educación</option>
+            <option value="construccion">Construcción</option>
+            <option value="ambiental">Gestión ambiental</option>
+            <option value="talento">Talento humano</option>
+            <option value="cliente">Servicio al cliente</option>
+            <option value="proyectos">Gestión de proyectos</option>
+          </select>
+        </label>
+
+        <button id="assignBtn" class="primary">Asignar reto</button>
+      </div>
+      <p class="hint">
+        El mismo equipo, código de sesión y sector asignan siempre el mismo reto.
+        Con “Todos los sectores”, la asignación se equilibra entre áreas profesionales.
+      </p>
+    </section>
+
+    <section class="challenge card hidden" id="challengeSection">
+      <div class="challenge-head">
+        <div>
+          <p class="eyebrow">RETO ASIGNADO</p>
+          <p class="sector-badge" id="challengeSector">Sector</p>
+          <h2 id="challengeTitle">Título</h2>
+        </div>
+        <span class="level" id="challengeLevel">Nivel</span>
+      </div>
+
+      <div class="challenge-block">
+        <h3>Situación</h3>
+        <p id="challengeSituation" class="situation"></p>
+      </div>
+
+      <div class="challenge-block">
+        <h3>Objetivo</h3>
+        <p id="challengeObjective" class="situation"></p>
+      </div>
+
+      <div class="challenge-lists">
+        <div class="challenge-block">
+          <h3>Información disponible</h3>
+          <ul id="challengeAvailableData"></ul>
+        </div>
+        <div class="challenge-block">
+          <h3>Información sensible</h3>
+          <ul id="challengeSensitive"></ul>
+        </div>
+        <div class="challenge-block">
+          <h3>Condiciones</h3>
+          <ul id="challengeConditions"></ul>
+        </div>
+      </div>
+
+      <div class="challenge-meta">
+        <div>
+          <span>Responsable de validación</span>
+          <strong id="challengeValidator"></strong>
+        </div>
+        <div>
+          <span>Producto requerido</span>
+          <strong id="challengeProduct"></strong>
+        </div>
+        <div class="span-2">
+          <span>Riesgo central</span>
+          <strong id="challengeRisk"></strong>
+        </div>
+      </div>
+
+      <div class="actions">
+        <button id="copyCaseBtn" class="secondary">Copiar caso</button>
+        <button id="startTimerBtn" class="secondary">Iniciar temporizador</button>
+        <div id="timer" class="timer" aria-live="polite">15:00</div>
+      </div>
+    </section>
+
+    <section class="worksheet hidden" id="worksheet">
+      <div class="section-title">
+        <div>
+          <p class="eyebrow">EJERCICIO 1 · ANÁLISIS</p>
+          <h2>2. Antes de abrir ChatGPT</h2>
+        </div>
+        <p>Completen las cuatro preguntas sobre el reto asignado.</p>
+      </div>
+
+      <div class="question-grid">
+        <div class="question-card">
+          <span class="number">1</span>
+          <strong>¿Qué resultado esperamos?</strong>
+          <p class="field-hint"><span class="field-hint-label">Pista</span> <span id="hintQ1">Asignen un reto para ver la orientación.</span></p>
+          <label class="sr-only" for="q1">Respuesta: resultado esperado</label>
+          <textarea id="q1" rows="5" placeholder="Escriban aquí el entregable esperado..."></textarea>
+          <button type="button" class="example-btn" data-example="expectedResult" aria-controls="exampleQ1">Ver ejemplo</button>
+          <p class="example-panel hidden" id="exampleQ1"></p>
+        </div>
+
+        <div class="question-card">
+          <span class="number">2</span>
+          <strong>¿Qué datos necesitaría la IA?</strong>
+          <p class="field-hint"><span class="field-hint-label">Pista</span> <span id="hintQ2">Asignen un reto para ver la orientación.</span></p>
+          <label class="sr-only" for="q2">Respuesta: datos necesarios</label>
+          <textarea id="q2" rows="5" placeholder="Escriban aquí los datos permitidos..."></textarea>
+          <button type="button" class="example-btn" data-example="requiredData" aria-controls="exampleQ2">Ver ejemplo</button>
+          <p class="example-panel hidden" id="exampleQ2"></p>
+        </div>
+
+        <div class="question-card">
+          <span class="number">3</span>
+          <strong>¿Qué información NO debe ingresarse?</strong>
+          <p class="field-hint"><span class="field-hint-label">Pista</span> <span id="hintQ3">Asignen un reto para ver la orientación.</span></p>
+          <label class="sr-only" for="q3">Respuesta: información restringida</label>
+          <textarea id="q3" rows="5" placeholder="Escriban aquí la información restringida..."></textarea>
+          <button type="button" class="example-btn" data-example="restrictedData" aria-controls="exampleQ3">Ver ejemplo</button>
+          <p class="example-panel hidden" id="exampleQ3"></p>
+        </div>
+
+        <div class="question-card">
+          <span class="number">4</span>
+          <strong>¿Cómo validaremos la salida?</strong>
+          <p class="field-hint"><span class="field-hint-label">Pista</span> <span id="hintQ4">Asignen un reto para ver la orientación.</span></p>
+          <label class="sr-only" for="q4">Respuesta: validación humana</label>
+          <textarea id="q4" rows="5" placeholder="Escriban aquí cómo validarán la salida..."></textarea>
+          <button type="button" class="example-btn" data-example="validation" aria-controls="exampleQ4">Ver ejemplo</button>
+          <p class="example-panel hidden" id="exampleQ4"></p>
+        </div>
+      </div>
+      <p class="analysis-status hint" id="analysisStatus" aria-live="polite"></p>
+
+      <div class="ex1-prompt-block" id="ex1PromptBlock">
+        <div class="section-title">
+          <div>
+            <p class="eyebrow">PROMPT DEL RETO</p>
+            <h3>3. Construyan el prompt del caso</h3>
+          </div>
+          <p>A partir del reto asignado y de sus cuatro respuestas.</p>
+        </div>
+
+        <div class="actions wrap anatomy-actions">
+          <button id="generatePromptBtn" class="primary" disabled title="Completen los cuatro análisis antes de construir el prompt.">Generar prompt del caso</button>
+          <button id="copyPromptBtn" class="secondary" disabled>Copiar prompt</button>
+          <button id="downloadEx1PromptBtn" class="secondary" disabled>Descargar prompt</button>
+        </div>
+
+        <textarea id="promptText" class="prompt-area" readonly placeholder="El prompt del Ejercicio 1 aparecerá aquí cuando completen el análisis y pulsen Generar prompt del caso."></textarea>
+
+        <div class="warning">
+          <strong>Antes de pegar en ChatGPT:</strong>
+          revisen que no haya nombres reales, credenciales, contratos, datos personales ni información técnica sensible.
+        </div>
+      </div>
+    </section>
+
+    <section class="anatomy card hidden" id="anatomySection" aria-labelledby="anatomyHeading">
+      <div class="section-title">
+        <div>
+          <p class="eyebrow">EJERCICIO 2</p>
+          <h2 id="anatomyHeading">Anatomía de un prompt técnico</h2>
+        </div>
+        <p>Rol + Tarea + Contexto + Criterios + Formato + Verificación</p>
+      </div>
+
+      <p class="hint anatomy-intro" id="anatomyChallengeRef">
+        Ejercicio independiente: construyan un prompt técnico nuevo (no deben reutilizar el del reto).
+        Completen las seis partes sin pegar datos sensibles.
+      </p>
+
+      <div class="anatomy-grid" id="anatomyGrid">
+        <div class="question-card anatomy-card" data-part="role">
+          <span class="number">1</span>
+          <p class="part-title">Rol</p>
+          <strong>¿Desde qué perfil debe responder la IA?</strong>
+          <p class="field-hint"><span class="field-hint-label">Pista</span> <span id="hintRole"></span></p>
+          <label class="sr-only" for="partRole">Rol del prompt</label>
+          <textarea id="partRole" rows="4" maxlength="800" placeholder="Escriban el perfil profesional..."></textarea>
+          <div class="field-meta">
+            <button type="button" class="example-btn orientation-btn" data-orientation="role" aria-controls="orientRole">Ver orientación</button>
+            <span class="char-count" id="countRole">0 caracteres</span>
+          </div>
+          <p class="example-panel hidden" id="orientRole"></p>
+        </div>
+
+        <div class="question-card anatomy-card" data-part="task">
+          <span class="number">2</span>
+          <p class="part-title">Tarea</p>
+          <strong>¿Qué debe producir exactamente?</strong>
+          <p class="field-hint"><span class="field-hint-label">Pista</span> <span id="hintTask"></span></p>
+          <label class="sr-only" for="partTask">Tarea del prompt</label>
+          <textarea id="partTask" rows="4" maxlength="800" placeholder="Escriban la acción y el producto..."></textarea>
+          <div class="field-meta">
+            <button type="button" class="example-btn orientation-btn" data-orientation="task" aria-controls="orientTask">Ver orientación</button>
+            <span class="char-count" id="countTask">0 caracteres</span>
+          </div>
+          <p class="example-panel hidden" id="orientTask"></p>
+        </div>
+
+        <div class="question-card anatomy-card" data-part="context">
+          <span class="number">3</span>
+          <p class="part-title">Contexto</p>
+          <strong>¿Qué necesita saber la IA sobre la situación?</strong>
+          <p class="field-hint"><span class="field-hint-label">Pista</span> <span id="hintContext"></span></p>
+          <label class="sr-only" for="partContext">Contexto del prompt</label>
+          <textarea id="partContext" rows="4" maxlength="900" placeholder="Resuman situación, objetivo y datos permitidos..."></textarea>
+          <div class="field-meta">
+            <button type="button" class="example-btn orientation-btn" data-orientation="context" aria-controls="orientContext">Ver orientación</button>
+            <span class="char-count" id="countContext">0 caracteres</span>
+          </div>
+          <p class="example-panel hidden" id="orientContext"></p>
+        </div>
+
+        <div class="question-card anatomy-card" data-part="criteria">
+          <span class="number">4</span>
+          <p class="part-title">Criterios</p>
+          <strong>¿Qué reglas y restricciones debe respetar?</strong>
+          <p class="field-hint"><span class="field-hint-label">Pista</span> <span id="hintCriteria"></span></p>
+          <label class="sr-only" for="partCriteria">Criterios del prompt</label>
+          <textarea id="partCriteria" rows="4" maxlength="900" placeholder="Indiquen restricciones y nivel de detalle..."></textarea>
+          <div class="field-meta">
+            <button type="button" class="example-btn orientation-btn" data-orientation="criteria" aria-controls="orientCriteria">Ver orientación</button>
+            <span class="char-count" id="countCriteria">0 caracteres</span>
+          </div>
+          <p class="example-panel hidden" id="orientCriteria"></p>
+        </div>
+
+        <div class="question-card anatomy-card" data-part="format">
+          <span class="number">5</span>
+          <p class="part-title">Formato</p>
+          <strong>¿Cómo debe entregar la respuesta?</strong>
+          <p class="field-hint"><span class="field-hint-label">Pista</span> <span id="hintFormat"></span></p>
+          <label class="sr-only" for="partFormat">Formato del prompt</label>
+          <textarea id="partFormat" rows="4" maxlength="800" placeholder="Definan tabla, matriz, resumen u otro formato..."></textarea>
+          <div class="field-meta">
+            <button type="button" class="example-btn orientation-btn" data-orientation="format" aria-controls="orientFormat">Ver orientación</button>
+            <span class="char-count" id="countFormat">0 caracteres</span>
+          </div>
+          <p class="example-panel hidden" id="orientFormat"></p>
+        </div>
+
+        <div class="question-card anatomy-card" data-part="verification">
+          <span class="number">6</span>
+          <p class="part-title">Verificación</p>
+          <strong>¿Cómo comprobará la IA la calidad de su respuesta?</strong>
+          <p class="field-hint"><span class="field-hint-label">Pista</span> <span id="hintVerification"></span></p>
+          <label class="sr-only" for="partVerification">Verificación del prompt</label>
+          <textarea id="partVerification" rows="4" maxlength="800" placeholder="Pidan supuestos, vacíos y revisión humana..."></textarea>
+          <div class="field-meta">
+            <button type="button" class="example-btn orientation-btn" data-orientation="verification" aria-controls="orientVerification">Ver orientación</button>
+            <span class="char-count" id="countVerification">0 caracteres</span>
+          </div>
+          <p class="example-panel hidden" id="orientVerification"></p>
+        </div>
+      </div>
+
+      <p class="analysis-status hint" id="anatomyStatus" aria-live="polite"></p>
+
+      <div class="actions wrap anatomy-actions">
+        <button id="buildAnatomyBtn" class="primary" disabled title="Completen las seis partes del prompt.">Construir prompt completo</button>
+        <button id="copyAnatomyBtn" class="secondary" disabled>Copiar prompt</button>
+        <button id="editAnatomyBtn" class="secondary" disabled>Editar componentes</button>
+        <button id="downloadAnatomyBtn" class="secondary" disabled>Descargar prompt</button>
+        <button id="clearAnatomyBtn" class="secondary">Limpiar ejercicio</button>
+      </div>
+
+      <div class="anatomy-output hidden" id="anatomyOutput">
+        <h3>Prompt estructurado</h3>
+        <pre id="anatomyStructured" class="prompt-preview"></pre>
+        <h3>Prompt continuo (listo para ChatGPT)</h3>
+        <textarea id="anatomyContinuous" class="prompt-area" readonly></textarea>
+      </div>
+
+      <div class="warning">
+        <strong>Antes de pegar en ChatGPT:</strong>
+        revisen que no haya nombres reales, credenciales, contratos, datos personales ni información técnica sensible.
+      </div>
+
+      <div class="reflection-block" id="reflectionBlock">
+        <div class="section-title">
+          <div>
+            <p class="eyebrow">DESPUÉS DE PROBAR</p>
+            <h3>Reflexión del equipo</h3>
+          </div>
+          <p>Resuman sin pegar toda la respuesta de ChatGPT (máx. 500 caracteres).</p>
+        </div>
+
+        <div class="reflection-grid">
+          <label class="question-card">
+            <strong>¿Qué respuesta produjo ChatGPT?</strong>
+            <textarea id="reflectResult" rows="4" maxlength="500" placeholder="Resuman el tipo de salida obtenida..."></textarea>
+            <span class="char-count" id="countReflectResult">0 / 500</span>
+          </label>
+          <label class="question-card">
+            <strong>¿Qué problema o debilidad encontraron?</strong>
+            <textarea id="reflectProblem" rows="4" maxlength="500" placeholder="Indiquen inventos, omisiones, tono, formato..."></textarea>
+            <span class="char-count" id="countReflectProblem">0 / 500</span>
+          </label>
+          <label class="question-card reflection-full">
+            <strong>¿Qué cambiarían en el prompt?</strong>
+            <textarea id="reflectChange" rows="4" maxlength="500" placeholder="Propongan un ajuste concreto a una de las seis partes..."></textarea>
+            <span class="char-count" id="countReflectChange">0 / 500</span>
+          </label>
+        </div>
+      </div>
+    </section>
+
+    <section class="skill card hidden" id="skillSection" aria-labelledby="skillHeading">
+      <div class="section-title">
+        <div>
+          <p class="eyebrow">EJERCICIO 3</p>
+          <h2 id="skillHeading">Construye una skill reutilizable</h2>
+        </div>
+        <p>Conviertan el prompt técnico en una plantilla para casos similares.</p>
+      </div>
+
+      <p class="hint anatomy-intro" id="skillChallengeRef">
+        Ejercicio independiente: diseñen una skill reutilizable para una familia de tareas (no tiene que basarse en el reto ni en el Ejercicio 2).
+        No peguen datos sensibles.
+      </p>
+
+      <div class="anatomy-grid" id="skillGrid">
+        <div class="question-card anatomy-card">
+          <span class="number">1</span>
+          <p class="part-title">Nombre</p>
+          <strong>¿Cómo se llamará esta skill?</strong>
+          <p class="field-hint"><span class="field-hint-label">Pista</span> Usa un nombre breve que indique la tarea que realiza.</p>
+          <label class="sr-only" for="skillName">Nombre de la skill</label>
+          <textarea id="skillName" rows="3" maxlength="200" placeholder="Ej.: Clasificador de hallazgos de calidad..."></textarea>
+          <div class="field-meta">
+            <span></span>
+            <span class="char-count" id="countSkillName">0 caracteres</span>
+          </div>
+        </div>
+
+        <div class="question-card anatomy-card">
+          <span class="number">2</span>
+          <p class="part-title">Propósito</p>
+          <strong>¿Qué problema resuelve?</strong>
+          <p class="field-hint"><span class="field-hint-label">Pista</span> Describe para qué sirve, quién la usaría y qué resultado busca.</p>
+          <label class="sr-only" for="skillPurpose">Propósito de la skill</label>
+          <textarea id="skillPurpose" rows="4" maxlength="800" placeholder="Describe el problema y el resultado esperado..."></textarea>
+          <div class="field-meta">
+            <span></span>
+            <span class="char-count" id="countSkillPurpose">0 caracteres</span>
+          </div>
+        </div>
+
+        <div class="question-card anatomy-card">
+          <span class="number">3</span>
+          <p class="part-title">Entradas</p>
+          <strong>¿Qué información necesita recibir?</strong>
+          <p class="field-hint"><span class="field-hint-label">Pista</span> Enumera los datos, documentos, cifras, actividades o criterios necesarios.</p>
+          <label class="sr-only" for="skillInputs">Entradas de la skill</label>
+          <textarea id="skillInputs" rows="4" maxlength="900" placeholder="Lista las entradas que debe recibir la skill..."></textarea>
+          <div class="field-meta">
+            <span></span>
+            <span class="char-count" id="countSkillInputs">0 caracteres</span>
+          </div>
+        </div>
+
+        <div class="question-card anatomy-card">
+          <span class="number">4</span>
+          <p class="part-title">Instrucciones</p>
+          <strong>¿Qué pasos debe seguir la IA?</strong>
+          <p class="field-hint"><span class="field-hint-label">Pista</span> Describe el flujo de trabajo en orden: revisar, organizar, comparar, identificar, resumir y verificar.</p>
+          <label class="sr-only" for="skillInstructions">Instrucciones de la skill</label>
+          <textarea id="skillInstructions" rows="4" maxlength="1000" placeholder="Ordena los pasos que debe seguir la IA..."></textarea>
+          <div class="field-meta">
+            <span></span>
+            <span class="char-count" id="countSkillInstructions">0 caracteres</span>
+          </div>
+        </div>
+
+        <div class="question-card anatomy-card">
+          <span class="number">5</span>
+          <p class="part-title">Restricciones</p>
+          <strong>¿Qué no debe hacer?</strong>
+          <p class="field-hint"><span class="field-hint-label">Pista</span> Indica qué datos debe excluir, qué no debe inventar y qué decisiones requieren validación humana.</p>
+          <label class="sr-only" for="skillRestrictions">Restricciones de la skill</label>
+          <textarea id="skillRestrictions" rows="4" maxlength="900" placeholder="Indiquen exclusiones, prohibiciones y validación humana..."></textarea>
+          <div class="field-meta">
+            <span></span>
+            <span class="char-count" id="countSkillRestrictions">0 caracteres</span>
+          </div>
+        </div>
+
+        <div class="question-card anatomy-card">
+          <span class="number">6</span>
+          <p class="part-title">Salida</p>
+          <strong>¿Cómo debe entregar el resultado?</strong>
+          <p class="field-hint"><span class="field-hint-label">Pista</span> Define el formato, estructura, extensión y elementos obligatorios.</p>
+          <label class="sr-only" for="skillOutput">Salida de la skill</label>
+          <textarea id="skillOutput" rows="4" maxlength="800" placeholder="Definan formato, estructura y elementos obligatorios..."></textarea>
+          <div class="field-meta">
+            <span></span>
+            <span class="char-count" id="countSkillOutput">0 caracteres</span>
+          </div>
+        </div>
+
+        <div class="question-card anatomy-card skill-full">
+          <span class="number">7</span>
+          <p class="part-title">Validación</p>
+          <strong>¿Cómo se comprobará la calidad?</strong>
+          <p class="field-hint"><span class="field-hint-label">Pista</span> Indica quién revisa, con qué fuente se contrasta y qué criterios deben cumplirse.</p>
+          <label class="sr-only" for="skillValidation">Validación de la skill</label>
+          <textarea id="skillValidation" rows="4" maxlength="800" placeholder="Quién revisa, fuente de contraste y criterios..."></textarea>
+          <div class="field-meta">
+            <span></span>
+            <span class="char-count" id="countSkillValidation">0 caracteres</span>
+          </div>
+        </div>
+      </div>
+
+      <p class="analysis-status hint" id="skillStatus" aria-live="polite"></p>
+
+      <div class="actions wrap anatomy-actions">
+        <button id="buildSkillBtn" class="primary" disabled title="Completen los siete campos de la skill.">Construir skill</button>
+        <button id="copySkillTemplateBtn" class="secondary" disabled>Copiar plantilla</button>
+        <button id="copySkillPromptBtn" class="secondary" disabled>Copiar prompt reutilizable</button>
+        <button id="downloadSkillBtn" class="secondary" disabled>Descargar skill</button>
+        <button id="editSkillBtn" class="secondary" disabled>Editar</button>
+        <button id="clearSkillBtn" class="secondary">Limpiar</button>
+      </div>
+
+      <div class="anatomy-output hidden" id="skillOutputPanel">
+        <h3>Plantilla de la skill</h3>
+        <pre id="skillTemplate" class="prompt-preview"></pre>
+        <h3>Prompt reutilizable (con variables)</h3>
+        <textarea id="skillReusablePrompt" class="prompt-area" readonly></textarea>
+      </div>
+
+      <div class="reflection-block" id="skillReflectionBlock">
+        <div class="section-title">
+          <div>
+            <p class="eyebrow">REFLEXIÓN FINAL</p>
+            <h3>Reutilización y control humano</h3>
+          </div>
+          <p>Respuestas breves (máx. 500 caracteres).</p>
+        </div>
+
+        <div class="reflection-grid">
+          <label class="question-card">
+            <strong>¿En qué tareas similares podría reutilizarse esta skill?</strong>
+            <textarea id="skillReflectReuse" rows="4" maxlength="500" placeholder="Indiquen tipos de tareas o sectores afines..."></textarea>
+            <span class="char-count" id="countSkillReflectReuse">0 / 500</span>
+          </label>
+          <label class="question-card">
+            <strong>¿Qué datos tendrían que cambiar en cada uso?</strong>
+            <textarea id="skillReflectChange" rows="4" maxlength="500" placeholder="Cifras, fechas, documentos, contexto del caso..."></textarea>
+            <span class="char-count" id="countSkillReflectChange">0 / 500</span>
+          </label>
+          <label class="question-card reflection-full">
+            <strong>¿Qué parte siempre debe revisar una persona?</strong>
+            <textarea id="skillReflectHuman" rows="4" maxlength="500" placeholder="Decisiones, cifras críticas, tono, cumplimiento..."></textarea>
+            <span class="char-count" id="countSkillReflectHuman">0 / 500</span>
+          </label>
+        </div>
+      </div>
+    </section>
+
+    <section class="final-card hidden" id="finalCard">
+      <h2>Entregable por equipo</h2>
+      <p>Pueden entregar cada ejercicio por separado o el paquete completo. El caso asignado aplica solo al Ejercicio 1.</p>
+      <div class="actions wrap final-actions">
+        <button id="copySubmissionBtn" class="secondary">Copiar entregable completo</button>
+        <button id="downloadBtn" class="secondary">Descargar TXT</button>
+        <a id="formLink" class="primary link-button" href="#" target="_blank" rel="noopener">
+          Ir al formulario de entrega
+        </a>
+      </div>
+      <p class="hint" id="formHint">La docente puede configurar aquí el enlace de Microsoft Forms o Google Forms.</p>
+    </section>
+  </main>
+
+  <footer>
+    <span>Inteligencia artificial aplicada a la ingeniería y la gestión de proyectos</span>
+    <span>ChatGPT gratuito · Uso responsable · Control humano</span>
+  </footer>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script src="app.js"></script>
+</body>
+</html>
